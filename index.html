@@ -952,6 +952,17 @@
       padding: 0 12px 12px;
     }
 
+    #ks-mod-widget .ks-card-actions .ks-remake-button {
+      grid-column: 1 / -1;
+      min-height: 50px;
+      width: 100%;
+      box-sizing: border-box;
+      font-size: 16px;
+      font-weight: 800;
+      text-align: center;
+      white-space: normal;
+    }
+
     #ks-mod-widget .ks-empty {
       display: none;
       padding: 16px;
@@ -6239,6 +6250,14 @@ async function loadUpdateDates(){
           download.rel = "noopener";
           trackLink(download, "mod_download_click", mod, { download_location: "card" });
           actions.append(download);
+        }
+
+        if (mod.name === "Slice of Life Mod") {
+          const remake = make("a", "ks-button primary ks-remake-button", "Remake In Progress");
+          remake.href = "https://www.patreon.com/KawaiiStacie/posts/slice-of-life-175284385";
+          remake.target = "_blank";
+          remake.rel = "noopener";
+          actions.prepend(remake);
         }
 
         body.append(thumb, copy, actions);
